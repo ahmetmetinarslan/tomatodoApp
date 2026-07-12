@@ -12,7 +12,7 @@ Bu proje, geleneksel odaklanma metotlarını kullanıcıyı motive edecek oyun m
 
 ## 📢 Google Play Test Süreci Notu (Current Status)
 
-> ⚠️ **ÖNEMLİ:** Uygulama şu anda **Google Play Console** üzerinde **Kapalı Test (Closed Testing)** aşamasındadır. Google Play Store politikaları gereği minimum 20 test kullanıcısı ile test süreci devam etmektedir. Test grubuna dahil olmak veya geri bildirimde bulunmak için geliştirici ile iletişime geçebilirsiniz.
+> ⚠️ **ÖNEMLİ:** Uygulama şu anda **Google Play Console** üzerinde **Kapalı Test (Closed Testing)** aşamasındadır. Google Play Store politikaları gereği minimum 14 test kullanıcısı ile test süreci devam etmektedir. Test grubuna dahil olmak veya geri bildirimde bulunmak için geliştirici ile iletişime geçebilirsiniz.
 
 ---
 
