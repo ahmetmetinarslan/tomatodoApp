@@ -54,3 +54,11 @@ Uygulama **Flutter Framework** ve **Dart** dili kullanılarak cross-platform mim
 ## 📄 Lisans (License)
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 📸 Ekran Görüntüleri / Screenshots
+
+| Odaklan ve Üret | Dikkatin Dağılmasın | Zihnini Tazele | Sürecini Takip Et | Tarzını Yansıt |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="screenshots/1.png" width="160"> | <img src="screenshots/2.png" width="160"> | <img src="screenshots/3.png" width="160"> | <img src="screenshots/4.png" width="160"> | <img src="screenshots/5.png" width="160"> |
