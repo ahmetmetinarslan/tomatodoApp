@@ -17,6 +17,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.38.9'
       - run: rm -f android/key.properties android/local.properties android/app/upload-keystore.jks
       - run: flutter build apk --debug
       - uses: actions/upload-artifact@v4
