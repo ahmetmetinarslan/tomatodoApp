@@ -58,7 +58,7 @@ android {
 
             // NDK debug symbol strip bypass
             ndk {
-                debugSymbolLevel = "none"
+                debugSymbolLevel = "SYMBOL_TABLE"
             }
 
             isMinifyEnabled = false
