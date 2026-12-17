@@ -368,16 +368,23 @@ class Task {
   String name;
   bool isCompleted;
 
-  Task({required this.name, this.isCompleted = false});
+  final int goal;
+  int harvests;
+
+  Task({required this.name, this.isCompleted = false, this.goal = 1, this.harvests = 0});
 
   Map<String, dynamic> toJson() => {
     'name': name,
+    'goal': goal,
+    'harvests': harvests,
     'isCompleted': isCompleted,
   };
 
   factory Task.fromJson(Map<String, dynamic> json) {
     return Task(
       name: json['name'],
+      goal: json['goal'] ?? 1,
+      harvests: json['harvests'] ?? 0,
       isCompleted: json['isCompleted'],
     );
   }
@@ -408,6 +415,7 @@ class _TimerScreenState extends State<TimerScreen> with WidgetsBindingObserver {
   List<Task> _tasks = [];
   final TextEditingController _taskController = TextEditingController();
   int? _selectedTaskIndex;
+  int _newTaskGoal = 1;
 
   String t(String key) => AppStrings.get(key, widget.languageCode);
 
@@ -600,6 +608,10 @@ class _TimerScreenState extends State<TimerScreen> with WidgetsBindingObserver {
       if (_isWorkMode) {
         _pomodoroCount++;
         _walletBalance++;
+        final index = _selectedTaskIndex;
+        if (index != null && !_tasks[index].isCompleted) {
+          _tasks[index].harvests++;
+        }
         _totalWorkMinutes += workTimeInMinutes;
       }
       _isWorkMode = !_isWorkMode;
@@ -764,9 +776,9 @@ class _TimerScreenState extends State<TimerScreen> with WidgetsBindingObserver {
   }
 
   void _addTask() {
-    if (_taskController.text.isNotEmpty) {
+    if (_taskController.text.trim().isNotEmpty) {
       setState(() {
-        _tasks.add(Task(name: _taskController.text.trim())); // Boşlukları kırp
+        _tasks.add(Task(name: _taskController.text.trim(), goal: _newTaskGoal)); // Boşlukları kırp
         if (_tasks.length == 1) _selectedTaskIndex = 0;
         _taskController.clear();
       });
@@ -1059,6 +1071,11 @@ class _TimerScreenState extends State<TimerScreen> with WidgetsBindingObserver {
                           ),
                         ),
                       ),
+                      DropdownButton<int>(
+                        value: _newTaskGoal,
+                        items: [1, 2, 3, 4, 5, 6, 8].map((n) => DropdownMenuItem(value: n, child: Text('🍅 $n'))).toList(),
+                        onChanged: (n) { if (n != null) setState(() => _newTaskGoal = n); },
+                      ),
                       IconButton(
                         onPressed: _addTask,
                         icon: Container(
@@ -1157,7 +1174,7 @@ class _TimerScreenState extends State<TimerScreen> with WidgetsBindingObserver {
                                 const SizedBox(width: 15),
                                 Expanded(
                                   child: Text(
-                                    task.name,
+                                    "${task.name}  🍅 ${task.harvests}/${task.goal}",
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,

@@ -22,7 +22,7 @@ android {
 
     /* -------- RELEASE SIGNING -------- */
     signingConfigs {
-        create("release") {
+        if (keystorePropertiesFile.exists()) create("release") {
             keyAlias = keystoreProperties["keyAlias"] as String
             keyPassword = keystoreProperties["keyPassword"] as String
             storeFile = file(keystoreProperties["storeFile"] as String)
@@ -50,10 +50,11 @@ android {
     }
 
     buildTypes {
+        getByName("debug") { applicationIdSuffix = ".preview" }
         getByName("release") {
 
             // 🔴 PLAY STORE İÇİN KRİTİK SATIR
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = signingConfigs.findByName("release")
 
             // NDK debug symbol strip bypass
             ndk {
